@@ -16,6 +16,12 @@ The L8 runs on mains electricity (110 to 240 V).
 
 If you are not comfortable working on a wall switch, ask an electrician to take the panels off and put them back.
 
+## Is it the right L8?
+
+This guide is for the original L8, with an ESP32-WROVER-B module on the back of the front panel and the 12-pin
+header described below. Lanbon's current L8 range may differ inside (README.md, "Which L8 this is for"). If your panel
+has neither, stop here.
+
 ## What you need
 
 - A **USB-to-serial adapter with 3.3 V signals** (CH340, CP2102 or FTDI). Many have a jumper or switch for 3.3 V or

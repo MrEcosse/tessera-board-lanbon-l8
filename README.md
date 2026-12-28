@@ -16,9 +16,21 @@ working.
 This is a community board: it is not made or tested by Tessera's developer. It is added to Tessera with a link, and
 Tessera builds and updates it like its own boards.
 
+## Which L8 this is for
+
+This board is for the **original L8**, sold from about 2020: a front panel with an **ESP32-WROVER-B** module and a
+12-pin header on its back, on PCB revisions V1.14 to V1.17, in the L8-HS (three relays), L8-HD, L8-HB and L8-HT models
+below.
+
+Lanbon's current L8 range on its own website shares the name and the 2.8-inch screen, but has other models (a 7-in-1
+L8-HS, an L8-HS4, an L8-HF fan switch), Tuya editions, and no published hardware details, so it may not be the same
+inside. Before you buy one for Tessera, or flash one you have, take the panel off its base and check for the
+ESP32-WROVER-B module and the header. If yours is from the newer range and you have looked inside, please open an
+issue with photos.
+
 ## What it is
 
-The L8 is a mains wall switch in a 86 x 86 mm (EU) or 120 x 74 mm (US) frame, with a 240 x 320 touch screen (ST7789V,
+The original L8 is a mains wall switch in a 86 x 86 mm (EU) or 120 x 74 mm (US) frame, with a 240 x 320 touch screen (ST7789V,
 FT6336U capacitive touch), an ESP32-WROVER-B with 8 MB of flash and 8 MB of PSRAM, a dimmable backlight, an RGB mood
 light along the bottom and, depending on the model:
 
