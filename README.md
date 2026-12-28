@@ -26,12 +26,20 @@ Tessera builds and updates it like its own boards.
     <td align="center">A thermostat with a boiler switch below</td>
   </tr>
   <tr>
+    <td width="50%"><img src="images/l8-music.jpg" alt="An L8 showing a media player card with the track, its progress, play and skip keys and a volume slider"></td>
     <td width="50%"><img src="images/l8-energy-flow.jpg" alt="An L8 showing the energy flow between solar, the grid, a home battery and the house, with two immersion heaters below"></td>
-    <td width="50%"><img src="images/l8-weather.jpg" alt="An L8 showing a weather card with the next days and a temperature and rain chart"></td>
   </tr>
   <tr>
+    <td align="center">Music, with its controls; the cover comes once Tessera knows the board</td>
     <td align="center">The home's energy flow</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/l8-weather.jpg" alt="An L8 showing a weather card with the next days and a temperature and rain chart"></td>
+    <td width="50%"></td>
+  </tr>
+  <tr>
     <td align="center">The weather and its forecast</td>
+    <td></td>
   </tr>
 </table>
 
