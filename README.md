@@ -1,5 +1,14 @@
 # Lanbon L8 for Tessera
 
+> [!WARNING]
+> **Not usable yet.** This board is ready ahead of a feature that is coming to Tessera: adding a board Tessera does
+> not ship itself, by a link, under **New screen > I have another screen**. Until your Tessera app has that feature
+> (expected in version 0.4.135 or later), it cannot use this repository, and the steps below will not work.
+>
+> Until then, Tessera's own support for the L8 is being proposed in
+> [pull request #578](https://github.com/MaxGramser/homeassistant_espscreen/pull/578) and its follow-up. Watch this
+> repository to hear when it is ready.
+
 The **Lanbon L8** smart wall switch as a [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen:
 your Home Assistant tiles, pages, alerts and pictures on its 2.8-inch touch screen, with its relays and mood light still
 working.
