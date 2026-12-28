@@ -16,8 +16,9 @@ works:
   - "The L8-HS's three relays, through the screen's Override YAML (overrides/)"
 does_not_work:
   - "Relays: not in the board itself, as each model wires them differently; see overrides/"
-  - "The energy counter, the L8-HD's dimmer and the L8-HT's thermostat: no support yet"
+  - "The energy counter and the L8-HT's thermostat: no support yet"
 not_tested:
   - Pictures (covers and cameras)
-  - The L8-HD, L8-HB and L8-HT
+  - "The L8-HD's dimmer and the L8-HB's relay, through overrides/"
+  - The L8-HT's thermostat (help wanted)
   - Units with the newer WS2811 mood light

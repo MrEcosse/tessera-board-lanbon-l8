@@ -13,12 +13,12 @@ The L8 is a mains wall switch in a 86 x 86 mm (EU) or 120 x 74 mm (US) frame, wi
 FT6336U capacitive touch), an ESP32-WROVER-B with 8 MB of flash and 8 MB of PSRAM, a dimmable backlight, an RGB mood
 light along the bottom and, depending on the model:
 
-| Model | What it switches |
-| --- | --- |
-| L8-HS | three relays |
-| L8-HD | a dimmer |
-| L8-HB | one 16 A relay, for a boiler |
-| L8-HT | a thermostat |
+| Model | What it switches | Here |
+| --- | --- | --- |
+| L8-HS | three relays | tried |
+| L8-HD | a dimmer | an override, not tried yet |
+| L8-HB | one 16 A relay, for a boiler | an override, not tried yet |
+| L8-HT | a thermostat (floor heating, 16 A) | help wanted (below) |
 
 The screen, the touch and the mood light are the same on all of them.
 
@@ -60,20 +60,38 @@ In short:
 3. Wire the adapter to the header, hold IO0 on GND at power-up, erase the flash and write the file.
 4. Take IO0 off GND, power it up, and it joins your Wi-Fi and Home Assistant.
 
-## Relays
+## Relays and the dimmer
 
-The relays are not part of the board, because each model wires the same pins to different things: GPIO12 is a relay on
-the L8-HS and the dimmer's control line on the L8-HD. So each switch names its own relays in its **Override YAML**:
-in Tessera, open the screen and its override, and paste in the file for your model from [overrides/](overrides/):
+What the base switches is not part of the board, because each model wires the same pins to different things: GPIO12
+is a relay on the L8-HS and the dimmer's serial line on the L8-HD. So each switch names its own in its
+**Override YAML**: in Tessera, open the screen and its override, and paste in the file for your model from
+[overrides/](overrides/):
 
 | Model | File |
 | --- | --- |
 | L8-HS | [l8-hs-three-relays.yaml](overrides/l8-hs-three-relays.yaml) |
+| L8-HD | [l8-hd-dimmer.yaml](overrides/l8-hd-dimmer.yaml) (not tried yet) |
 | L8-HB | [l8-hb-boiler-relay.yaml](overrides/l8-hb-boiler-relay.yaml) (not tried yet) |
 
-The relays then appear in Home Assistant as switches of the screen, and a tile on the screen can switch them like any
-other entity. They start off after a power cut; change `ALWAYS_OFF` to `RESTORE_DEFAULT_OFF` to bring a light back as
-it was.
+The relays appear in Home Assistant as switches of the screen, and the dimmer as a dimmable light, and a tile on the
+screen controls them like any other entity. They start off after a power cut; change `ALWAYS_OFF` to
+`RESTORE_DEFAULT_OFF` to bring a light back as it was.
+
+**The dimmer.** The panel drives the dimmer module in the base over a serial line on GPIO12 at 115200 baud, with the
+4-byte frames openHASP uses (the file says which). EU and AU/US dimmer modules differ: on EU ones the line is inverted.
+The file starts with `DIMMER_INVERTED: "true"` for EU modules; if the light does not respond, set it to `"false"` and
+update the screen. All three files pass ESPHome's own check together with this board.
+
+**The thermostat (L8-HT): help wanted.** Nobody has published which pins the L8-HT's relay and floor-temperature probe
+use, and openHASP lists it as not tested either. If you have one and would like to help:
+
+1. Back up its factory firmware first (FLASHING.md, step 3).
+2. With the panel off its base and powered from your adapter's 5 V, still on its factory firmware, put an LED with a
+   1 kΩ resistor between each of the K1, K2 and K3 pins and GND in turn, and switch the heating on and off in
+   Lanbon's app. The pin whose LED follows is the relay.
+3. Open an issue with what you found, a photo of both sides of the panel and the base, and the PCB version.
+
+With that, an override for the L8-HT can follow.
 
 ## Layout
 
@@ -113,9 +131,13 @@ PCB V1.17 also has a Tuya chip beside the ESP32; Tessera leaves it alone.
 
 ## Thanks
 
-To the Tessera project and its developer, to the author of Tessera pull request #578, who brought the L8 to Tessera
-first and whose touch calibration and pin notes are in this board, and to the openHASP and ESPHome communities, whose
-pin tables made it possible.
+- [wiktorschmidt](https://github.com/wiktorschmidt), who brought the L8 to Tessera first in
+  [pull request #578](https://github.com/MaxGramser/homeassistant_espscreen/pull/578). The touch calibration, the
+  header pinout, the backup step and several pin notes in this board and its guide are his.
+- [MaxGramser](https://github.com/MaxGramser) and the [Tessera](https://github.com/MaxGramser/homeassistant_espscreen)
+  project.
+- The [openHASP](https://github.com/HASwitchPlate/openHASP) and ESPHome communities, whose pin tables and dimmer
+  protocol made this possible.
 
 ## Licence
 
