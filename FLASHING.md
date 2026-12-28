@@ -69,6 +69,8 @@ unplugging the adapter and plugging it in again with IO0 still on GND.
 
 ## 3. Back up what is on it (optional, recommended)
 
+This is the one step ESPHome Web cannot do, so it needs the command line.
+
 To be able to go back to what is on the switch now (Lanbon's own firmware as it came out of the box, or whatever you
 put on it since, such as openHASP), read the whole flash first. It takes a few minutes.
 This uses `esptool`, run through `uv` (on Windows, install `uv` once from https://docs.astral.sh/uv/; then open a new
@@ -95,24 +97,29 @@ update the switch later.
 
 ## 5. Write it
 
-Put the panel back into flash mode (step 2), then, in the same window:
+The easiest way is **ESPHome Web**, in Chrome or Edge on the computer the adapter is plugged into:
+
+1. Put the panel into flash mode (step 2).
+2. Open https://web.esphome.io and click **Connect**. Choose the adapter's port.
+3. Click **Install**, choose the `.factory.bin` file from step 4, and tick **Erase device** when it offers it.
+4. Wait until it says the installation is done. It may offer to reset the device: it cannot, as the adapter has no
+   reset line, so that is step 6.
+
+Erasing matters: it clears the settings and the layout of the flash of whatever ran before, Lanbon's own firmware or
+another one.
+
+If Tessera's own New screen offers to install **In this computer** for this board, that is worth trying first, with the
+panel in flash mode and the adapter's port: it writes the same file from the browser without a download.
+
+**If ESPHome Web fails partway.** Browsers write at a high speed, which loose wires do not always manage. The command
+line can write slowly. Put the panel into flash mode before each of these two commands:
 
 ```
 uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset erase-flash
-```
-
-Flash mode again, then:
-
-```
 uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset write-flash 0x0 hallway.factory.bin
 ```
 
-with your own file name. Erasing first matters: it clears the settings and the layout of the flash of whatever ran
-before, Lanbon's own firmware or another one.
-
-ESPHome Web (https://web.esphome.io in Chrome or Edge) does the same in a browser: **Connect**, choose the port,
-**Install**, the `.factory.bin`, and its erase option. Browsers write at a higher speed, which loose wires do not
-always manage; if it fails, use the commands above.
+with your own port and file name.
 
 ## 6. First start
 
