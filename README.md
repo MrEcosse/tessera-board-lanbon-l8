@@ -1,0 +1,122 @@
+# Lanbon L8 for Tessera
+
+The **Lanbon L8** smart wall switch as a [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen:
+your Home Assistant tiles, pages, alerts and pictures on its 2.8-inch touch screen, with its relays and mood light still
+working.
+
+This is a community board: it is not made or tested by Tessera's developer. It is added to Tessera with a link, and
+Tessera builds and updates it like its own boards.
+
+## What it is
+
+The L8 is a mains wall switch in a 86 x 86 mm (EU) or 120 x 74 mm (US) frame, with a 240 x 320 touch screen (ST7789V,
+FT6336U capacitive touch), an ESP32-WROVER-B with 8 MB of flash and 8 MB of PSRAM, a dimmable backlight, an RGB mood
+light along the bottom and, depending on the model:
+
+| Model | What it switches |
+| --- | --- |
+| L8-HS | three relays |
+| L8-HD | a dimmer |
+| L8-HB | one 16 A relay, for a boiler |
+| L8-HT | a thermostat |
+
+The screen, the touch and the mood light are the same on all of them.
+
+## What works
+
+Tried on two three-relay L8-HS switches:
+
+- the picture, standing up (how the switch hangs) and lying down, with the right colours;
+- touch across the whole glass, to the very edges, and swiping between pages;
+- the backlight: dimming, standby and fully dark;
+- the mood light, as a light in Home Assistant;
+- the three relays, as switches in Home Assistant (below).
+
+Not tried yet: pictures (album covers, cameras) and the larger-screen features its 8 MB of flash allows (large icons,
+clock faces, sections and more), which need Tessera to know the board; the L8-HD, L8-HB and L8-HT; and units with the
+newer WS2811 mood light. Tried one of these? Please open an issue and say how it went.
+
+## Add the board to Tessera
+
+You need Tessera 0.4.135 or later.
+
+1. In Tessera, open **New screen**, choose **I have another screen**, then **Add a board with a link or a folder**.
+2. Paste the link to this repository: `https://github.com/MrEcosse/tessera-board-lanbon-l8`.
+3. Tessera shows what the board is, what works and what has not been tried. Add it.
+
+**Lanbon L8** is now in New screen's list. Tessera always uses this repository's newest release and remembers which one
+each screen was built from, so a later change here never alters a screen until you choose to update it.
+
+## Install it on a switch
+
+The first install goes over the pins behind the screen, with a USB-to-serial adapter, once per switch: see
+**[FLASHING.md](FLASHING.md)**. After that, every update goes over Wi-Fi from Tessera.
+
+In short:
+
+1. Mains off, panel off its base.
+2. In New screen, choose Lanbon L8, name it, pick **standing up**, and at the cable step choose
+   **Rather do it yourself? Download the file**.
+3. Wire the adapter to the header, hold IO0 on GND at power-up, erase the flash and write the file.
+4. Take IO0 off GND, power it up, and it joins your Wi-Fi and Home Assistant.
+
+## Relays
+
+The relays are not part of the board, because each model wires the same pins to different things: GPIO12 is a relay on
+the L8-HS and the dimmer's control line on the L8-HD. So each switch names its own relays in its **Override YAML**:
+in Tessera, open the screen and its override, and paste in the file for your model from [overrides/](overrides/):
+
+| Model | File |
+| --- | --- |
+| L8-HS | [l8-hs-three-relays.yaml](overrides/l8-hs-three-relays.yaml) |
+| L8-HB | [l8-hb-boiler-relay.yaml](overrides/l8-hb-boiler-relay.yaml) (not tried yet) |
+
+The relays then appear in Home Assistant as switches of the screen, and a tile on the screen can switch them like any
+other entity. They start off after a power cut; change `ALWAYS_OFF` to `RESTORE_DEFAULT_OFF` to bring a light back as
+it was.
+
+## Layout
+
+Standing up, a page holds one column of four tiles, each about 39 x 10 mm. Two columns of four (each about 19 x 10 mm)
+also work: choose them in Tessera's editor, beside the pages, without a new build. Two columns suit buttons, switches
+and scenes. A tile two cells wide is too narrow there for a thermostat's arrows or a slider, so give those one cell.
+Lying down, a page holds two columns of three.
+
+## Mood light
+
+Most units drive the mood light with three PWM pins (red GPIO26, green GPIO32, blue GPIO33), which is what this board
+does: it appears in Home Assistant as the screen's **LED** light. Its colour is not even along the strip; that is the
+hardware. Newer units have a strip of WS2811 LEDs on GPIO26 instead, which this board does not drive yet.
+
+## Pins
+
+| Part | Pins |
+| --- | --- |
+| Display SPI | CLK GPIO19, MOSI GPIO23, MISO GPIO25 |
+| Display (ST7789V) | CS GPIO22, DC GPIO21, reset GPIO18 |
+| Touch (FT6336U) | SDA GPIO4, SCL GPIO0, no interrupt or reset line |
+| Backlight | GPIO5 |
+| Mood light | GPIO26, GPIO32, GPIO33 |
+| Relays | GPIO12, GPIO14, GPIO27 (by model) |
+| Energy pulses (some units) | GPIO35 (not used yet) |
+
+PCB V1.17 also has a Tuya chip beside the ESP32; Tessera leaves it alone.
+
+## The files
+
+| File | What |
+| --- | --- |
+| `tessera-board.yaml` | what the board is and how far it has been tried, as Tessera shows it |
+| `board.yaml` | the board itself: display, touch, memory, backlight, mood light and sizes |
+| `overrides/` | the relays of each model, for a screen's Override YAML |
+| `FLASHING.md` | the first install, step by step |
+
+## Thanks
+
+To the Tessera project and its developer, to the author of Tessera pull request #578, who brought the L8 to Tessera
+first and whose touch calibration and pin notes are in this board, and to the openHASP and ESPHome communities, whose
+pin tables made it possible.
+
+## Licence
+
+AGPL-3.0, as Tessera, whose board files this one follows.

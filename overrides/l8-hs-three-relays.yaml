@@ -1,0 +1,20 @@
+# Lanbon L8-HS: three relays, K1 to K3. Paste into the screen's Override YAML in Tessera.
+# Each relay starts off after a power cut; RESTORE_DEFAULT_OFF brings it back as it was instead.
+switch:
+  - platform: gpio
+    id: relay_1
+    name: Relay 1
+    pin:
+      number: GPIO12
+      ignore_strapping_warning: true   # MTDI: the relay output stays low at boot
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_2
+    name: Relay 2
+    pin: GPIO14
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_3
+    name: Relay 3
+    pin: GPIO27
+    restore_mode: ALWAYS_OFF

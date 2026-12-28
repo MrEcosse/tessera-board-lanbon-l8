@@ -1,0 +1,8 @@
+# Lanbon L8-HB: one 16 A relay for a boiler or other heavy load. Paste into the screen's Override YAML in Tessera.
+# Not tried on an L8-HB yet: tell us how it goes.
+switch:
+  - platform: gpio
+    id: boiler_relay
+    name: Boiler
+    pin: GPIO27
+    restore_mode: ALWAYS_OFF

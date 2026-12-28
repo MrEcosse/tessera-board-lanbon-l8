@@ -1,0 +1,23 @@
+# The Lanbon L8 wall switch as a Tessera board of your own (Tessera 0.4.135 or later). README.md says how to use it.
+tessera_board: 1
+
+id: lanbon-l8
+name: Lanbon
+model: L8
+maker: MrEcosse
+version: "0.1"
+file: board.yaml
+
+works:
+  - Picture, standing up and lying down
+  - Touch across the glass, to the very edges
+  - Backlight, dimming and a fully dark standby
+  - Mood light (RGB on GPIO26, 32 and 33)
+  - "The L8-HS's three relays, through the screen's Override YAML (overrides/)"
+does_not_work:
+  - "Relays: not in the board itself, as each model wires them differently; see overrides/"
+  - "The energy counter, the L8-HD's dimmer and the L8-HT's thermostat: no support yet"
+not_tested:
+  - Pictures (covers and cameras)
+  - The L8-HD, L8-HB and L8-HT
+  - Units with the newer WS2811 mood light

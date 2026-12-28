@@ -1,0 +1,145 @@
+# Flashing a Lanbon L8 for the first time
+
+The L8 has no USB port, so the first install goes over a USB-to-serial adapter on the pins between the screen and its
+mains base. You do this once per switch. After that, Tessera updates the switch over Wi-Fi like any other screen.
+
+Allow about 20 minutes for the first one, mostly for the firmware build. The next switches take a few minutes each.
+
+## Safety first
+
+The L8 runs on mains electricity (110 to 240 V).
+
+- **Switch the circuit off at the consumer unit** before you take a switch off the wall.
+- Flash the **front panel only**, off its base. The panel unclips from the base. It is powered by your adapter while
+  you flash it, never by the mains.
+- Never connect a USB adapter to a panel that sits on a live base.
+
+If you are not comfortable working on a wall switch, ask an electrician to take the panels off and put them back.
+
+## What you need
+
+- A **USB-to-serial adapter with 3.3 V signals** (CH340, CP2102 or FTDI). Many have a jumper or switch for 3.3 V or
+  5 V; set it to **3.3 V**. The ESP32's pins are 3.3 V only. The adapter must also have a 5 V pin that can power the
+  panel (most do).
+- **Thin solid-core wire.** The strands of an old Ethernet cable are ideal. The header's holes are too small for
+  Dupont jumper wires, but bare solid-core wire pushed in holds well enough without soldering.
+- On Windows, the adapter's driver (for a CH340: WCH's CH341SER). Device Manager shows the adapter under
+  **Ports (COM & LPT)** as a COM port when it works.
+- A Tessera app of version 0.4.135 or later, with this board added (README.md, "Add the board to Tessera").
+
+## 1. The header
+
+On the back of the panel is a 12-pin header, two rows of six, labelled on the board. On PCB V1.15:
+
+| Pin | Top row | Bottom row |
+| --- | --- | --- |
+| 1 | GND | K1 |
+| 2 | K2 | BP |
+| 3 | K3 | HUMI |
+| 4 | 5V | 3V3 |
+| 5 | TX | CF |
+| 6 | RX | IO0 |
+
+Check the labels on your own board: a different revision may differ.
+
+Wire it like this:
+
+| Adapter | Panel |
+| --- | --- |
+| GND | GND |
+| 5V | 5V |
+| TX | RX |
+| RX | TX |
+| GND (a second wire, or a jumper) | IO0, to start in flash mode |
+
+TX goes to RX and RX to TX: each side's "send" goes to the other's "receive". If you get nothing at all later, swap
+these two first.
+
+## 2. Flash mode
+
+The L8 has no reset button. Flash mode is chosen at the moment it powers up:
+
+1. Connect **IO0 to GND**.
+2. Then plug the adapter into the computer, which powers the panel up.
+3. The screen stays **dark**. If openHASP or anything else shows, IO0 was not on GND at power-up: unplug, check the
+   wire and try again.
+
+The panel stays in flash mode until it loses power. **Before each command below, put it back into flash mode** by
+unplugging the adapter and plugging it in again with IO0 still on GND.
+
+## 3. Back up what is on it (optional, recommended)
+
+To be able to go back to the factory firmware, or to openHASP, read the whole flash first. It takes a few minutes.
+This uses `esptool`, run through `uv` (on Windows, install `uv` once from https://docs.astral.sh/uv/; then open a new
+command window):
+
+```
+uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset read-flash 0 0x800000 l8-backup.bin
+```
+
+Use your adapter's port: `COM5` on Windows, something like `/dev/ttyUSB0` on Linux or `/dev/cu.usbserial-...` on a
+Mac. `--before no_reset` stops esptool trying to reset the chip itself, which a plain adapter cannot do. Keep one
+backup per switch, named after its room.
+
+## 4. Get the firmware from Tessera
+
+1. In Tessera, open **New screen**, choose **I have another screen**, then **Lanbon L8**.
+2. Give it its name and room, and pick **standing up** when it asks how it will hang.
+3. At the cable step, choose **Rather do it yourself? Download the file**.
+4. Tessera builds the firmware with its own ESPHome and offers a `.factory.bin` file. Save it.
+
+Build it with Tessera, not with your own copy of ESPHome: Tessera only builds with the ESPHome month its app uses, and
+refuses a newer one. Tessera's build also writes the screen's profile into Home Assistant's ESPHome folder, so it can
+update the switch later.
+
+## 5. Write it
+
+Put the panel back into flash mode (step 2), then, in the same window:
+
+```
+uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset erase-flash
+```
+
+Flash mode again, then:
+
+```
+uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset write-flash 0x0 hallway.factory.bin
+```
+
+with your own file name. Erasing first matters: it clears openHASP's or an earlier install's settings and its layout
+of the flash.
+
+ESPHome Web (https://web.esphome.io in Chrome or Edge) does the same in a browser: **Connect**, choose the port,
+**Install**, the `.factory.bin`, and its erase option. Browsers write at a higher speed, which loose wires do not
+always manage; if it fails, use the commands above.
+
+## 6. First start
+
+1. Take **IO0 off GND**.
+2. Unplug the adapter and plug it in again. The screen lights up and joins your Wi-Fi.
+3. Tessera's New screen page follows it, and Home Assistant adds it.
+
+Before you put the panel back on its base, unplug the adapter. Then switch the mains back on.
+
+If the switch was in Home Assistant before (as an openHASP plate or a test device of the same name), delete that old
+device first, so the new one can take its place.
+
+## Relays
+
+Each switch's relays are in its **Override YAML** in Tessera (README.md, "Relays"). Paste them in before you flash,
+or afterwards and use **Update**.
+
+## When it goes wrong
+
+| What you see | What it means |
+| --- | --- |
+| No COM port appears | A driver missing (Device Manager shows a device with a yellow warning under Other devices), or a USB cable that only charges. |
+| `Failed to connect` or `Possible serial noise or corruption` | The panel is not in flash mode: it booted normally and its chatter on the line looks like noise. Repeat step 2. Also check the adapter is at 3.3 V and GND is wired. |
+| It connects, then stops partway | A loose wire or too little current from the adapter's 5 V. Shorten the wires, try another USB port, keep `--baud 115200`. |
+| The screen stays dark after writing | IO0 still on GND. Take it off and power the panel up again. |
+| Tessera says "Waiting for the screen" | Home Assistant has not allowed the switch to perform actions: Settings > Devices & services > ESPHome, the switch's settings, **Allow the device to perform Home Assistant actions**. |
+| An update over Wi-Fi is refused as too large | The switch had a plain ESPHome install before, built for 4 MB of flash. Flash it once over the header as above. |
+| A warning like `BAD_INDICATOR` in the log | Something without the switch's key tried to talk to it, usually an old ESPHome dashboard entry. Harmless. |
+
+The warnings about `lv_obj_add_flag` being deprecated during a build are harmless too. A build that fails shows a line
+with `error:` higher up in its log.
