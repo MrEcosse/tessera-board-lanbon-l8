@@ -61,15 +61,16 @@ The L8 has no reset button. Flash mode is chosen at the moment it powers up:
 
 1. Connect **IO0 to GND**.
 2. Then plug the adapter into the computer, which powers the panel up.
-3. The screen stays **dark**. If openHASP or anything else shows, IO0 was not on GND at power-up: unplug, check the
-   wire and try again.
+3. The screen stays **dark**. If anything appears on it (Lanbon's own screens as it came out of the box, or another
+   firmware such as openHASP or ESPHome), IO0 was not on GND at power-up: unplug, check the wire and try again.
 
 The panel stays in flash mode until it loses power. **Before each command below, put it back into flash mode** by
 unplugging the adapter and plugging it in again with IO0 still on GND.
 
 ## 3. Back up what is on it (optional, recommended)
 
-To be able to go back to the factory firmware, or to openHASP, read the whole flash first. It takes a few minutes.
+To be able to go back to what is on the switch now (Lanbon's own firmware as it came out of the box, or whatever you
+put on it since, such as openHASP), read the whole flash first. It takes a few minutes.
 This uses `esptool`, run through `uv` (on Windows, install `uv` once from https://docs.astral.sh/uv/; then open a new
 command window):
 
@@ -106,8 +107,8 @@ Flash mode again, then:
 uvx --from esptool esptool --port COM5 --baud 115200 --before no_reset write-flash 0x0 hallway.factory.bin
 ```
 
-with your own file name. Erasing first matters: it clears openHASP's or an earlier install's settings and its layout
-of the flash.
+with your own file name. Erasing first matters: it clears the settings and the layout of the flash of whatever ran
+before, Lanbon's own firmware or another one.
 
 ESPHome Web (https://web.esphome.io in Chrome or Edge) does the same in a browser: **Connect**, choose the port,
 **Install**, the `.factory.bin`, and its erase option. Browsers write at a higher speed, which loose wires do not
@@ -121,8 +122,8 @@ always manage; if it fails, use the commands above.
 
 Before you put the panel back on its base, unplug the adapter. Then switch the mains back on.
 
-If the switch was in Home Assistant before (as an openHASP plate or a test device of the same name), delete that old
-device first, so the new one can take its place.
+If the switch was in Home Assistant before (through Lanbon's own app, openHASP, ESPHome or a test device of the same
+name), delete that old device first, so the new one can take its place.
 
 ## Relays
 
