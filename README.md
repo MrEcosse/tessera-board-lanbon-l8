@@ -16,6 +16,25 @@ working.
 This is a community board: it is not made or tested by Tessera's developer. It is added to Tessera with a link, and
 Tessera builds and updates it like its own boards.
 
+<table>
+  <tr>
+    <td width="50%"><img src="images/l8-office.jpg" alt="An L8 on the wall with a Tessera page for an office: lights, a desk lamp, two switches and an all-off button"></td>
+    <td width="50%"><img src="images/l8-thermostat.jpg" alt="An L8 showing a thermostat card with the set temperature, plus and minus keys, heat and auto modes, and a boiler switch"></td>
+  </tr>
+  <tr>
+    <td align="center">A room's lights and switches, two columns standing up</td>
+    <td align="center">A thermostat with a boiler switch below</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/l8-energy-flow.jpg" alt="An L8 showing the energy flow between solar, the grid, a home battery and the house, with two immersion heaters below"></td>
+    <td width="50%"><img src="images/l8-weather.jpg" alt="An L8 showing a weather card with the next days and a temperature and rain chart"></td>
+  </tr>
+  <tr>
+    <td align="center">The home's energy flow</td>
+    <td align="center">The weather and its forecast</td>
+  </tr>
+</table>
+
 ## Which L8 this is for
 
 This board is for the **original L8**, sold from about 2020: a front panel with an **ESP32-WROVER-B** module and a
