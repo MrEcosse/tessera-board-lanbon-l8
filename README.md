@@ -1,13 +1,10 @@
 # Lanbon L8 for Tessera
 
-> [!WARNING]
-> **Not usable yet.** This board is ready ahead of a feature that is coming to Tessera: adding a board Tessera does
-> not ship itself, by a link, under **New screen > I have another screen**. Until your Tessera app has that feature
-> (expected in version 0.4.135 or later), it cannot use this repository, and the steps below will not work.
->
-> Until then, Tessera's own support for the L8 is being proposed in
-> [pull request #578](https://github.com/MaxGramser/homeassistant_espscreen/pull/578) and its follow-up. Watch this
-> repository to hear when it is ready.
+> [!NOTE]
+> **Needs Tessera 0.4.135 or later**, the first version that can add a board it does not ship itself, by a link,
+> under **New screen > I have another screen**. Tessera's own support for the L8 is also proposed in
+> [pull request #634](https://github.com/MaxGramser/homeassistant_espscreen/pull/634), which builds on
+> [#578](https://github.com/MaxGramser/homeassistant_espscreen/pull/578).
 
 The **Lanbon L8** smart wall switch as a [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) screen:
 your Home Assistant tiles, pages, alerts and pictures on its 2.8-inch touch screen, with its relays and mood light still
@@ -86,7 +83,7 @@ newer WS2811 mood light. Tried one of these? Please open an issue and say how it
 
 ## Add the board to Tessera
 
-You need Tessera 0.4.135 or later.
+You need Tessera 0.4.135 or later: in Home Assistant, update the Tessera app first.
 
 1. In Tessera, open **New screen**, choose **I have another screen**, then **Add a board with a link or a folder**.
 2. Paste the link to this repository: `https://github.com/MrEcosse/tessera-board-lanbon-l8`.
