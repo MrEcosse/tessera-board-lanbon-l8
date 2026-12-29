@@ -152,12 +152,16 @@ If the light does not respond, the other answer is the one to try.
 
 **Installing an override change.** Saving an Override YAML in Tessera does not offer an update: Tessera shows **Update
 firmware** only when a newer firmware is out, and the screen's **Settings** offers **Update the board** only when
-this repository has a newer release. Until then the override waits, or you install it from your computer over Wi-Fi:
+this repository has a newer release. But any build of the screen takes its override along, and adding an icon is one:
 
-1. In Tessera's list of screens, open the switch's menu and choose **Download screen files**, and unzip it.
-2. In that folder, with [uv](https://docs.astral.sh/uv/) installed, run
-   `uvx --python 3.13 --from esphome==2026.11.1 esphome run <name>.yaml --device <the switch's IP address>`, with the
-   name of the YAML in the folder and the ESPHome version Tessera builds with.
+1. Save the Override YAML (**Save & check**).
+2. On the screen's **Icons** page, add an icon it does not carry yet. Tessera offers to build and install the screen,
+   over Wi-Fi, with the override in it. (Adding a plugin does the same.)
+
+Keep the icon or take it off again later; either way the override stays. Without Tessera, the switch can also be built
+on your own computer: **Download screen files** in the screen's menu, then, in that folder, with
+[uv](https://docs.astral.sh/uv/) installed,
+`uvx --python 3.13 --from esphome==2026.11.1 esphome run <name>.yaml --device <the switch's IP address>`.
 
 **The thermostat (L8-HT): help wanted.** Nobody has published which pins the L8-HT's relay and floor-temperature probe
 use, and openHASP lists it as not tested either. If you have one and would like to help:
