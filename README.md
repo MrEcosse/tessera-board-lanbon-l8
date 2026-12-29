@@ -27,16 +27,16 @@ Tessera builds and updates it like its own boards.
     <td width="50%"><img src="images/l8-energy-flow.jpg" alt="An L8 showing the energy flow between solar, the grid, a home battery and the house, with two immersion heaters below"></td>
   </tr>
   <tr>
-    <td align="center">Music, with its controls; the cover comes once Tessera knows the board</td>
+    <td align="center">Music, with its controls (album covers show too, with Tessera 0.4.135 or newer)</td>
     <td align="center">The home's energy flow</td>
   </tr>
   <tr>
     <td width="50%"><img src="images/l8-weather.jpg" alt="An L8 showing a weather card with the next days and a temperature and rain chart"></td>
-    <td width="50%"></td>
+    <td width="50%"><img src="images/l8-cameras.jpg" alt="An L8 showing a Cameras page with two live camera pictures, Front Door and Side Door"></td>
   </tr>
   <tr>
     <td align="center">The weather and its forecast</td>
-    <td></td>
+    <td align="center">Two cameras on one page (photographed in a dark room, so the phone made it look blue)</td>
   </tr>
 </table>
 
@@ -75,11 +75,12 @@ Tried on two three-relay L8-HS switches:
 - touch across the whole glass, to the very edges, and swiping between pages;
 - the backlight: dimming, standby and fully dark;
 - the mood light, as a light in Home Assistant;
-- the three relays, as switches in Home Assistant (below).
+- the three relays, as switches in Home Assistant (below);
+- pictures: album covers on the media card and live camera pictures;
+- the extras its 8 MB of flash allows, such as the energy flow, the weather chart and the clock faces for standby.
 
-Not tried yet: pictures (album covers, cameras) and the larger-screen features its 8 MB of flash allows (large icons,
-clock faces, sections and more), which need Tessera to know the board; the L8-HD, L8-HB and L8-HT; and units with the
-newer WS2811 mood light. Tried one of these? Please open an issue and say how it went.
+Not tried yet: the L8-HD, L8-HB and L8-HT, and units with the newer WS2811 mood light. Tried one of these? Please open
+an issue and say how it went.
 
 ## Add the board to Tessera
 
@@ -123,6 +124,18 @@ The relays appear in Home Assistant as switches of the screen, and the dimmer as
 screen controls them like any other entity. They start off after a power cut; change `ALWAYS_OFF` to
 `RESTORE_DEFAULT_OFF` to bring a light back as it was.
 
+**Installing a change.** Saving an Override YAML in Tessera does not offer an update: Tessera shows **Update
+firmware** only when a newer firmware is out. The override goes in with the next update by itself, or install it now
+from your computer over Wi-Fi:
+
+1. In Tessera's list of screens, open the switch's menu and choose **Download screen files**, and unzip it.
+2. In that folder, with [uv](https://docs.astral.sh/uv/) installed, run
+   `uvx --python 3.13 --from esphome==2026.11.1 esphome run <name>.yaml --device <the switch's IP address>`, with the
+   name of the YAML in the folder and the ESPHome version Tessera builds with.
+
+ESPHome Device Builder in Home Assistant shows the screen too, but only builds it if it runs the same ESPHome month as
+Tessera (2026.11 at the time of writing); a newer one refuses the build.
+
 **The dimmer.** The panel drives the dimmer module in the base over a serial line on GPIO12 at 115200 baud, with the
 4-byte frames openHASP uses (the file says which). EU and AU/US dimmer modules differ: on EU ones the line is inverted.
 The file starts with `DIMMER_INVERTED: "true"` for EU modules; if the light does not respond, set it to `"false"` and
@@ -144,8 +157,9 @@ With that, an override for the L8-HT can follow.
 Tessera's editor draws its preview with ready-made builds of the firmware, one for each size and look of screen it
 ships. For a compact screen like the L8 it has only the builds of the small 4 MB boards, which leave out some of what
 the L8's 8 MB of flash allows, so the preview of an L8 lacks them: the clock faces other than the classic one, for
-example. The switch itself has them all; check a choice on the switch rather than in the preview. This goes away if
-the L8 is built into Tessera (pull request #634).
+example. The switch itself has them all: the weather clock, for one, shows on the switch but not in the preview. Check
+a choice on the switch rather than in the preview. This goes away if the L8 is built into Tessera (pull request
+#634).
 
 ## Layout
 
