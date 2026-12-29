@@ -38,6 +38,14 @@ Tessera builds and updates it like its own boards.
     <td align="center">The weather and its forecast</td>
     <td align="center">Two cameras on one page (photographed in a dark room, so the phone made it look blue)</td>
   </tr>
+  <tr>
+    <td width="50%"><img src="images/l8-weather-clock.jpg" alt="An L8 in standby showing the weather clock: the time, the date and the temperature over a sunny sky"></td>
+    <td width="50%"></td>
+  </tr>
+  <tr>
+    <td align="center">Standby with the weather clock (it draws on the switch, not in the editor's preview)</td>
+    <td></td>
+  </tr>
 </table>
 
 ## Which L8 this is for
