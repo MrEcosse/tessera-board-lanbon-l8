@@ -104,6 +104,7 @@ In short:
    **Rather do it yourself? Download the file**.
 3. Wire the adapter to the header, hold IO0 on GND at power-up, erase the flash and write the file.
 4. Take IO0 off GND, power it up, and it joins your Wi-Fi and Home Assistant.
+5. Then build or import its pages, and add its relays (below) and press **Update**, over Wi-Fi.
 
 ## Relays and the dimmer
 

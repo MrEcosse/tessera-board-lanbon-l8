@@ -138,10 +138,27 @@ Before you put the panel back on its base, unplug the adapter. Then switch the m
 If the switch was in Home Assistant before (through Lanbon's own app, openHASP, ESPHome or a test device of the same
 name), delete that old device first, so the new one can take its place.
 
-## Relays
+## After the first start: layout and relays
 
-Each switch's relays are in its **Override YAML** in Tessera (README.md, "Relays"). Paste them in before you flash,
-or afterwards and use **Update**.
+Tessera opens a screen's layout and its **Override YAML** only once the screen has joined, so these come after the
+first start, not before:
+
+1. **Pages.** In Tessera, open the new screen and build its pages, or bring them from elsewhere: **More > Copy layout
+   from...** another screen, or **More > Import layout...** a layout you exported earlier (from a screen you are
+   replacing, say: export it before you remove that screen).
+2. **Relays.** Paste your model's file from [overrides/](overrides/) into **More > Override YAML** (README.md,
+   "Relays and the dimmer"), then press the screen's **Update**. That update goes over Wi-Fi: no more cables.
+
+## Moving a switch that already ran Tessera
+
+Home Assistant knows an ESPHome device by its MAC address, which stays with the switch whatever it runs. If the switch
+was already in Home Assistant, as a test device or an earlier Tessera screen, remove those first, or Home Assistant
+keeps talking to it with the old key ("password not accepted") and cannot add the new screen:
+
+1. In Tessera, **Export layout** from the old screen if you want its pages, then **Remove screen**.
+2. In Home Assistant, **Settings > Devices & services > ESPHome**: delete any entry left for the switch.
+3. Then New screen and the flash above. Keep the new screen in Tessera afterwards: its keys live in its profile,
+   and removing it means flashing over the header again.
 
 ## When it goes wrong
 
