@@ -1,0 +1,18 @@
+# The Lanbon L8-HB (boiler relay) as a Tessera board of your own (Tessera 0.4.135 or later). Written by
+# tools/make_boards.py. README.md at the top of this repository says how to use it.
+tessera_board: 1
+
+id: lanbon-l8-hb
+name: Lanbon
+model: L8-HB
+maker: MrEcosse
+version: "0.0.4"
+file: board.yaml
+
+works:
+  - The screen, touch, backlight, mood light and pictures, as on the L8-HS (tried there)
+does_not_work:
+  - "The energy counter: no support yet"
+not_tested:
+  - The boiler relay on GPIO27, on a real L8-HB
+  - Units with the newer WS2811 mood light

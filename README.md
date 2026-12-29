@@ -58,14 +58,15 @@ The original L8 is a mains wall switch in a 86 x 86 mm (EU) or 120 x 74 mm (US) 
 FT6336U capacitive touch), an ESP32-WROVER-B with 8 MB of flash and 8 MB of PSRAM, a dimmable backlight, an RGB mood
 light along the bottom and, depending on the model:
 
-| Model | What it switches | Here |
-| --- | --- | --- |
-| L8-HS | three relays | tried |
-| L8-HD | a dimmer | an override, not tried yet |
-| L8-HB | one 16 A relay, for a boiler | an override, not tried yet |
-| L8-HT | a thermostat (floor heating, 16 A) | help wanted (below) |
+| Model | What it switches | Board here | Tried |
+| --- | --- | --- | --- |
+| L8-HS | three relays | the top of this repository | yes |
+| L8-HB | one 16 A relay, for a boiler | [l8-hb/](l8-hb/) | not yet |
+| L8-HD | a dimmer | [l8-hd/](l8-hd/) | not yet |
+| L8-HT | a thermostat (floor heating, 16 A) | [l8-screen/](l8-screen/), the screen alone (help wanted, below) | screen only |
 
-The screen, the touch and the mood light are the same on all of them.
+The screen, the touch and the mood light are the same on all of them, so each model is a board of its own with its
+base always there: nothing to add afterwards.
 
 ## What works
 
@@ -87,10 +88,19 @@ an issue and say how it went.
 You need Tessera 0.4.135 or later: in Home Assistant, update the Tessera app first.
 
 1. In Tessera, open **New screen**, choose **I have another screen**, then **Add a board with a link or a folder**.
-2. Paste the link to this repository: `https://github.com/MrEcosse/tessera-board-lanbon-l8`.
-3. Tessera shows what the board is, what works and what has not been tried. Add it.
+2. Paste the link for your model:
 
-**Lanbon L8** is now in New screen's list. Tessera always uses this repository's newest release and remembers which one
+   | Model | Link |
+   | --- | --- |
+   | L8-HS | `https://github.com/MrEcosse/tessera-board-lanbon-l8` |
+   | L8-HB | `https://github.com/MrEcosse/tessera-board-lanbon-l8/tree/main/l8-hb` |
+   | L8-HD | `https://github.com/MrEcosse/tessera-board-lanbon-l8/tree/main/l8-hd` |
+   | L8-HT, or a base not listed | `https://github.com/MrEcosse/tessera-board-lanbon-l8/tree/main/l8-screen` |
+
+3. Tessera shows what the board is, what works and what has not been tried. Add it. Add more than one if you have
+   several models.
+
+**Lanbon L8-HS** (or your model) is now in New screen's list. Tessera always uses this repository's newest release and remembers which one
 each screen was built from, so a later change here never alters a screen until you choose to update it.
 
 ## Install it on a switch
@@ -101,45 +111,48 @@ The first install goes over the pins behind the screen, with a USB-to-serial ada
 In short:
 
 1. Mains off, panel off its base.
-2. In New screen, choose Lanbon L8, name it, pick **standing up**, and at the cable step choose
+2. In New screen, choose your Lanbon L8 model (an L8-HD also asks EU or AU-US), name it, pick **standing up**, and at the cable step choose
    **Rather do it yourself? Download the file**.
 3. Wire the adapter to the header, hold IO0 on GND at power-up, erase the flash and write the file.
 4. Take IO0 off GND, power it up, and it joins your Wi-Fi and Home Assistant.
-5. Then build or import its pages, and add its relays (below) and press **Update**, over Wi-Fi.
+5. Then build or import its pages. The relays or the dimmer are there already.
 
 ## Relays and the dimmer
 
-What the base switches is not part of the board, because each model wires the same pins to different things: GPIO12
-is a relay on the L8-HS and the dimmer's serial line on the L8-HD. So each switch names its own in its
-**Override YAML**: in Tessera, open the screen and its override, and paste in the file for your model from
-[overrides/](overrides/):
+Each model's board has its base built in, from the first install:
 
-| Model | File |
+| Model | In Home Assistant |
 | --- | --- |
-| L8-HS | [l8-hs-three-relays.yaml](overrides/l8-hs-three-relays.yaml) |
-| L8-HD | [l8-hd-dimmer.yaml](overrides/l8-hd-dimmer.yaml) (not tried yet) |
-| L8-HB | [l8-hb-boiler-relay.yaml](overrides/l8-hb-boiler-relay.yaml) (not tried yet) |
+| L8-HS | Relay 1, Relay 2 and Relay 3 (K1 to K3: GPIO12, 14 and 27) |
+| L8-HB | Boiler (GPIO27) |
+| L8-HD | Light, dimmable |
+| L8-HT | nothing yet (below) |
 
-The relays appear in Home Assistant as switches of the screen, and the dimmer as a dimmable light, and a tile on the
-screen controls them like any other entity. They start off after a power cut; change `ALWAYS_OFF` to
-`RESTORE_DEFAULT_OFF` to bring a light back as it was.
+They are entities of the screen in Home Assistant, and a tile on the screen controls them like any other. They start
+off after a power cut; to bring one back as it was, put this in the screen's **Override YAML** (with the id `relay_2`,
+`relay_3`, `boiler_relay`, or for the dimmer `light:` and `dimmer_light`):
 
-**Installing a change.** Saving an Override YAML in Tessera does not offer an update: Tessera shows **Update
-firmware** only when a newer firmware is out. The override goes in with the next update by itself, or install it now
-from your computer over Wi-Fi:
+```yaml
+switch:
+  - id: !extend relay_1
+    restore_mode: RESTORE_DEFAULT_OFF
+```
+
+**The dimmer.** The panel drives the dimmer module in the base over a serial line on GPIO12 at 115200 baud, with the
+frames openHASP uses. EU and AU/US modules differ: on EU ones the line is inverted, so New screen asks which you have.
+If the light does not respond, the other answer is the one to try.
+
+**Switches added before version 0.0.4** had their relays pasted into the Override YAML. Empty it (leave `{}`) before
+such a switch moves to 0.0.4 or newer, or the build stops on two switches called Relay 1.
+
+**Installing an override change.** Saving an Override YAML in Tessera does not offer an update: Tessera shows **Update
+firmware** only when a newer firmware is out, and the screen's **Settings** offers **Update the board** only when
+this repository has a newer release. Until then the override waits, or you install it from your computer over Wi-Fi:
 
 1. In Tessera's list of screens, open the switch's menu and choose **Download screen files**, and unzip it.
 2. In that folder, with [uv](https://docs.astral.sh/uv/) installed, run
    `uvx --python 3.13 --from esphome==2026.11.1 esphome run <name>.yaml --device <the switch's IP address>`, with the
    name of the YAML in the folder and the ESPHome version Tessera builds with.
-
-ESPHome Device Builder in Home Assistant shows the screen too, but only builds it if it runs the same ESPHome month as
-Tessera (2026.11 at the time of writing); a newer one refuses the build.
-
-**The dimmer.** The panel drives the dimmer module in the base over a serial line on GPIO12 at 115200 baud, with the
-4-byte frames openHASP uses (the file says which). EU and AU/US dimmer modules differ: on EU ones the line is inverted.
-The file starts with `DIMMER_INVERTED: "true"` for EU modules; if the light does not respond, set it to `"false"` and
-update the screen. All three files pass ESPHome's own check together with this board.
 
 **The thermostat (L8-HT): help wanted.** Nobody has published which pins the L8-HT's relay and floor-temperature probe
 use, and openHASP lists it as not tested either. If you have one and would like to help:
@@ -150,7 +163,7 @@ use, and openHASP lists it as not tested either. If you have one and would like 
    Lanbon's app. The pin whose LED follows is the relay.
 3. Open an issue with what you found, a photo of both sides of the panel and the base, and the PCB version.
 
-With that, an override for the L8-HT can follow.
+With that, a board for the L8-HT can follow. Until then, [l8-screen/](l8-screen/) runs its screen.
 
 ## The editor's preview
 
@@ -193,8 +206,9 @@ PCB V1.17 also has a Tuya chip beside the ESP32; Tessera leaves it alone.
 | File | What |
 | --- | --- |
 | `tessera-board.yaml` | what the board is and how far it has been tried, as Tessera shows it |
-| `board.yaml` | the board itself: display, touch, memory, backlight, mood light and sizes |
-| `overrides/` | the relays of each model, for a screen's Override YAML |
+| `board.yaml` | the L8-HS: display, touch, memory, backlight, mood light, sizes and its three relays |
+| `l8-hb/`, `l8-hd/`, `l8-screen/` | the other models, the same two files each, written from `board.yaml` |
+| `tools/make_boards.py` | writes those folders; run it after changing `board.yaml` |
 | `FLASHING.md` | the first install, step by step |
 
 ## Thanks

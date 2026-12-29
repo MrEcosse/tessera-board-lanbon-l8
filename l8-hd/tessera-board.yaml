@@ -1,0 +1,21 @@
+# The Lanbon L8-HD (dimmer) as a Tessera board of your own (Tessera 0.4.135 or later). Written by
+# tools/make_boards.py. README.md at the top of this repository says how to use it.
+tessera_board: 1
+
+id: lanbon-l8-hd
+name: Lanbon
+model: L8-HD
+maker: MrEcosse
+version: "0.0.4"
+file: board.yaml
+choices:
+  # EU (230 V) dimmer modules take the serial line inverted, AU and US (120 V) ones not.
+  DIMMER_REGION: [EU, AU-US]
+
+works:
+  - The screen, touch, backlight, mood light and pictures, as on the L8-HS (tried there)
+does_not_work:
+  - "The energy counter: no support yet"
+not_tested:
+  - "The dimmer (openHASP's serial frames on GPIO12), on a real L8-HD"
+  - Units with the newer WS2811 mood light

@@ -1,11 +1,11 @@
-# The Lanbon L8 wall switch as a Tessera board of your own (Tessera 0.4.135 or later). README.md says how to use it.
+# The Lanbon L8-HS (three relays) as a Tessera board of your own (Tessera 0.4.135 or later). README.md says how to use it.
 tessera_board: 1
 
 id: lanbon-l8
 name: Lanbon
-model: L8
+model: L8-HS
 maker: MrEcosse
-version: "0.0.3"
+version: "0.0.4"
 file: board.yaml
 
 works:
@@ -13,13 +13,10 @@ works:
   - Touch across the glass, to the very edges
   - Backlight, dimming and a fully dark standby
   - Mood light (RGB on GPIO26, 32 and 33)
-  - "The L8-HS's three relays, through the screen's Override YAML (overrides/)"
+  - "The three relays, as switches in Home Assistant"
   - Pictures (album covers and cameras)
   - "The 8 MB extras: energy flow, weather chart, clock faces"
 does_not_work:
-  - "Relays: not in the board itself, as each model wires them differently; see overrides/"
-  - "The energy counter and the L8-HT's thermostat: no support yet"
+  - "The energy counter: no support yet"
 not_tested:
-  - "The L8-HD's dimmer and the L8-HB's relay, through overrides/"
-  - The L8-HT's thermostat (help wanted)
   - Units with the newer WS2811 mood light

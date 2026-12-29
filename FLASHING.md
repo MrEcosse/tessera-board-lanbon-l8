@@ -92,7 +92,8 @@ backup per switch, named after its room.
 
 ## 4. Get the firmware from Tessera
 
-1. In Tessera, open **New screen**, choose **I have another screen**, then **Lanbon L8**.
+1. In Tessera, open **New screen**, choose **I have another screen**, then your **Lanbon L8** model (README.md,
+   "Add the board to Tessera", has the link for each). An L8-HD also asks whether its dimmer is EU or AU-US.
 2. Give it its name and room, and pick **standing up** when it asks how it will hang.
 3. At the cable step, choose **Rather do it yourself? Download the file**.
 4. Tessera builds the firmware with its own ESPHome and offers a `.factory.bin` file. Save it.
@@ -138,16 +139,14 @@ Before you put the panel back on its base, unplug the adapter. Then switch the m
 If the switch was in Home Assistant before (through Lanbon's own app, openHASP, ESPHome or a test device of the same
 name), delete that old device first, so the new one can take its place.
 
-## After the first start: layout and relays
+## After the first start: the layout
 
-Tessera opens a screen's layout and its **Override YAML** only once the screen has joined, so these come after the
-first start, not before:
+The relays or the dimmer come with the firmware: each model's board has them. Tessera opens a screen's layout only
+once the screen has joined, so it comes after the first start, not before:
 
-1. **Pages.** In Tessera, open the new screen and build its pages, or bring them from elsewhere: **More > Copy layout
-   from...** another screen, or **More > Import layout...** a layout you exported earlier (from a screen you are
-   replacing, say: export it before you remove that screen).
-2. **Relays.** Paste your model's file from [overrides/](overrides/) into **More > Override YAML** (README.md,
-   "Relays and the dimmer"), then press the screen's **Update**. That update goes over Wi-Fi: no more cables.
+In Tessera, open the new screen and build its pages, or bring them from elsewhere: **More > Copy layout from...**
+another screen, or **More > Import layout...** a layout you exported earlier (from a screen you are replacing, say:
+export it before you remove that screen).
 
 ## Moving a switch that already ran Tessera
 

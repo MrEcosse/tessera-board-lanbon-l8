@@ -9,10 +9,10 @@
 # says how the files of a screen fit together.
 #
 # No standby key: GPIO0, the BOOT pin, is the touch panel's I2C clock here.
-# No relays in this file: the L8 is sold with three relays (L8-HS), a dimmer (L8-HD) or a 16 A boiler relay (L8-HB),
-# on the same pins for different things (GPIO12 is a relay on one and the dimmer's line on another): hardware a board
-# only sometimes has is a plugin made for it, and until there is one a screen's Override YAML names the ones its model
-# has (README.md, "Relays", and overrides/).
+# What the base switches differs by model, on the same pins (GPIO12 is a relay on the L8-HS and the dimmer's line on
+# the L8-HD), so each model is a board of its own with its base always there: this file is the L8-HS, and l8-hb/,
+# l8-hd/ and l8-screen/ hold the others. tools/make_boards.py writes those from this file: change the part above the
+# base here, then run it.
 ############################################################
 packages:
   # How every board's firmware is built (ESP-IDF, as ESPHome recommends it).
@@ -160,3 +160,25 @@ display:
     dimensions:
       width: 240
       height: 320
+
+# ===== The base =====
+# The L8-HS's three relays, K1 to K3, as switches in Home Assistant. Each starts off after a power cut;
+# RESTORE_DEFAULT_OFF in a screen's Override YAML (`!extend`) brings one back as it was instead.
+switch:
+  - platform: gpio
+    id: relay_1
+    name: Relay 1
+    pin:
+      number: GPIO12
+      ignore_strapping_warning: true   # MTDI: the relay output stays low at boot
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_2
+    name: Relay 2
+    pin: GPIO14
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: relay_3
+    name: Relay 3
+    pin: GPIO27
+    restore_mode: ALWAYS_OFF

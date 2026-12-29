@@ -1,0 +1,17 @@
+# The Lanbon L8's screen alone as a Tessera board of your own (Tessera 0.4.135 or later), for an L8-HT or a base this
+# repository does not know. Written by tools/make_boards.py. README.md at the top of this repository says how to use it.
+tessera_board: 1
+
+id: lanbon-l8-screen
+name: Lanbon
+model: L8 screen only
+maker: MrEcosse
+version: "0.0.4"
+file: board.yaml
+
+works:
+  - The screen, touch, backlight, mood light and pictures, as on the L8-HS (tried there)
+does_not_work:
+  - "Nothing in the base: the L8-HT's thermostat and the energy counter have no support yet"
+not_tested:
+  - Units with the newer WS2811 mood light
