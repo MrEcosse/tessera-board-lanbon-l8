@@ -150,9 +150,6 @@ switch:
 frames openHASP uses. EU and AU/US modules differ: on EU ones the line is inverted, so New screen asks which you have.
 If the light does not respond, the other answer is the one to try.
 
-**Switches added before version 0.0.4** had their relays pasted into the Override YAML. Empty it (leave `{}`) before
-such a switch moves to 0.0.4 or newer, or the build stops on two switches called Relay 1.
-
 **Installing an override change.** Saving an Override YAML in Tessera does not offer an update: Tessera shows **Update
 firmware** only when a newer firmware is out, and the screen's **Settings** offers **Update the board** only when
 this repository has a newer release. Until then the override waits, or you install it from your computer over Wi-Fi:
