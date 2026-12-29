@@ -156,8 +156,8 @@ With that, an override for the L8-HT can follow.
 
 Tessera's editor draws its preview with ready-made builds of the firmware, one for each size and look of screen it
 ships. For a compact screen like the L8 it has only the builds of the small 4 MB boards, which leave out some of what
-the L8's 8 MB of flash allows, so the preview of an L8 lacks them: the clock faces other than the classic one, for
-example. The switch itself has them all: the weather clock, for one, shows on the switch but not in the preview. Check
+the L8's 8 MB of flash allows, so the preview of an L8 lacks them: of the clock faces, only the classic one draws in
+the preview. The switch itself has them all: the weather clock, for one, shows on the switch but not in the preview. Check
 a choice on the switch rather than in the preview. This goes away if the L8 is built into Tessera (pull request
 #634).
 
