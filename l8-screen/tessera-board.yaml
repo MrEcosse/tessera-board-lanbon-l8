@@ -6,7 +6,7 @@ id: lanbon-l8-screen
 name: Lanbon
 model: L8 screen only
 maker: MrEcosse
-version: "0.0.4"
+version: "1.0.0"
 file: board.yaml
 
 works:

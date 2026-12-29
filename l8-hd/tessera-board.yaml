@@ -6,7 +6,7 @@ id: lanbon-l8-hd
 name: Lanbon
 model: L8-HD
 maker: MrEcosse
-version: "0.0.4"
+version: "1.0.0"
 file: board.yaml
 choices:
   # EU (230 V) dimmer modules take the serial line inverted, AU and US (120 V) ones not.

@@ -5,7 +5,7 @@ id: lanbon-l8
 name: Lanbon
 model: L8-HS
 maker: MrEcosse
-version: "0.0.4"
+version: "1.0.0"
 file: board.yaml
 
 works:
