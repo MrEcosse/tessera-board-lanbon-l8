@@ -218,6 +218,7 @@ PCB V1.17 also has a Tuya chip beside the ESP32; Tessera leaves it alone.
 | `board.yaml` | the L8-HS: display, touch, memory, backlight, mood light, sizes and its three relays |
 | `l8-hb/`, `l8-hd/`, `l8-screen/` | the other models, the same two files each, written from `board.yaml` |
 | `tools/make_boards.py` | writes those folders; run it after changing `board.yaml` |
+| `photo.jpg`, `CHANGELOG.md` | for Tessera's Boards page: the L8-HS on the wall, and what changed in each version |
 | `FLASHING.md` | the first install, step by step |
 
 ## Thanks
